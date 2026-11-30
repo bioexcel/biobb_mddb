@@ -110,13 +110,6 @@ jobs:
         # With its dependencies: biobb_common master can need packages that the version of .github/env.yaml lacks
         run: python -m pip install ./biobb_common
 
-      - name: Install biobb_mem 5.4.0
-        shell: bash -l {0}
-        # mddb_workflow imports biobb_mem: its released version does not run on biobb_common master.
-        # From main until biobb_mem 5.4.0 is on bioconda. Reinstalled: main can have the same version number
-        # as the conda biobb_mem (5.3.1), pip would keep that one
-        run: python -m pip install --no-deps --force-reinstall git+https://github.com/bioexcel/biobb_mem.git@main
-
       - name: Run tests
         shell: bash -l {0}
         run: |
