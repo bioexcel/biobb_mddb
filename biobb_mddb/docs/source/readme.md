@@ -3,7 +3,7 @@
 [![](https://img.shields.io/conda/vn/bioconda/biobb_mddb?label=Conda)](https://anaconda.org/bioconda/biobb_mddb)
 [![](https://img.shields.io/conda/dn/bioconda/biobb_mddb?label=Conda%20Downloads)](https://anaconda.org/bioconda/biobb_mddb)
 [![](https://img.shields.io/badge/Docker-Quay.io-blue)](https://quay.io/repository/biocontainers/biobb_mddb?tab=tags)
-[![](https://img.shields.io/badge/Singularity-GalaxyProject-blue)](https://depot.galaxyproject.org/singularity/biobb_mddb:5.2.1--py312hc5e4ab4_0)
+[![](https://img.shields.io/badge/Singularity-GalaxyProject-blue)](https://depot.galaxyproject.org/singularity/biobb_mddb:5.4.0--pyhdfd78af_0)
 
 [![](https://img.shields.io/badge/OS-Unix%20%7C%20MacOS-blue)](https://github.com/bioexcel/biobb_mddb)
 [![](https://img.shields.io/pypi/pyversions/biobb-mddb.svg?label=Python%20Versions)](https://pypi.org/project/biobb-mddb/)
@@ -41,7 +41,7 @@ The latest documentation of this package can be found in our readthedocs site:
 [latest API documentation](http://biobb-mddb.readthedocs.io/en/latest/).
 
 ### Version
-v5.2.1 2025.2
+v5.4.0 2026.2
 
 ### Installation
 Using PIP:
@@ -51,7 +51,7 @@ Using PIP:
 * Installation:
 
 
-        pip install "biobb_mddb>=5.2.1"
+        pip install "biobb_mddb>=5.4.0"
 
 
 * Usage: [Python API documentation](https://biobb-mddb.readthedocs.io/en/latest/modules.html)
@@ -61,7 +61,7 @@ Using ANACONDA:
 * Installation:
 
 
-        conda install -c bioconda "biobb_mddb>=5.2.1"
+        conda install -c bioconda "biobb_mddb>=5.4.0"
 
 
 * Usage: With conda installation BioBBs can be used with the [Python API documentation](https://biobb-mddb.readthedocs.io/en/latest/modules.html) and the [Command Line documentation](https://biobb-mddb.readthedocs.io/en/latest/command_line.html)
@@ -71,13 +71,13 @@ Using DOCKER:
 * Installation:
 
 
-        docker pull quay.io/biocontainers/biobb_mddb:5.2.1--py312hc5e4ab4_0
+        docker pull quay.io/biocontainers/biobb_mddb:5.4.0--pyhdfd78af_0
 
 
 * Usage:
 
 
-        docker run quay.io/biocontainers/biobb_mddb:5.2.1--py312hc5e4ab4_0
+        docker run quay.io/biocontainers/biobb_mddb:5.4.0--pyhdfd78af_0
 
 
 Using SINGULARITY:
@@ -87,7 +87,7 @@ Using SINGULARITY:
 * Installation:
 
 
-        singularity pull --name biobb_mddb.sif https://depot.galaxyproject.org/singularity/biobb_mddb:5.2.1--py312hc5e4ab4_0
+        singularity pull --name biobb_mddb.sif https://depot.galaxyproject.org/singularity/biobb_mddb:5.4.0--pyhdfd78af_0
 
 
 * Usage:

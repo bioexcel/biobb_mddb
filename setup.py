@@ -5,7 +5,7 @@ with open("README.md", "r") as fh:
 
 setuptools.setup(
     name="biobb_mddb",
-    version="5.2.0",
+    version="5.4.0",
     author="Biobb developers",
     author_email="your@email.com",
     description="Biobb_mddb is a set of tools to work with MD simulations for and from MDDB sources.",
@@ -19,7 +19,7 @@ setuptools.setup(
     },
     packages=setuptools.find_packages(exclude=['docs', 'test']),
     package_data={'biobb_mddb': ['py.typed']},
-    install_requires=['biobb_common==5.3.1'],
+    install_requires=['biobb_common==5.4.0'],
     python_requires='>=3.11',
     entry_points={
         "console_scripts": [
