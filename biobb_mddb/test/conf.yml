@@ -9,7 +9,7 @@ input_processing:
     output_topology_filepath: output_topology.prmtop
     ref_output_trajectory_filepath: file:test_data_dir/workflow/output_trajectory.xtc
     output_trajectory_filepath: output_trajectory.xtc
-    ref_output_structure_filepath: file:test_data_dir/workflow/output_structure.cif
+    ref_output_structure_filepath: file:test_reference_dir/workflow/ref_output_structure.cif
     output_structure_filepath: output_structure.cif
   properties:
     filter: false
