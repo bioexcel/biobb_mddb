@@ -1,3 +1,3 @@
 name = "biobb_mddb"
 __all__ = ["workflow"]
-__version__ = "5.2.0"
+__version__ = "5.4.0"
