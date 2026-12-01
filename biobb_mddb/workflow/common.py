@@ -133,6 +133,15 @@ class MddbAnalysis(BiobbObject):
                         f'Check the workflow logs. Outputs directory content: {os.listdir(outputs_directory)}')
                 if len(workflow_filepaths) > 1:
                     raise RuntimeError(f'There are multiple files which could be the output {output_key}: {", ".join(workflow_filepaths)}')
+                # The output may be the workflow file itself (e.g. an output topology named topology.prmtop)
+                # The workflow may write it as a link to the staged input, which is removed later: make it a real file
+                output_filepath = Path(sandbox_output_filepath)
+                if Path(workflow_filepaths[0]).absolute() == output_filepath.absolute():
+                    if output_filepath.is_symlink():
+                        target = output_filepath.resolve()
+                        output_filepath.unlink()
+                        shutil.copy(target, output_filepath)
+                    continue
                 fu.log(f'Copy {workflow_filepaths[0]} --> {sandbox_output_filepath}', self.out_log, self.global_log)
                 shutil.copy(workflow_filepaths[0], sandbox_output_filepath)
             elif output_type in ('zip', 'glob'):
@@ -187,8 +196,11 @@ class MddbAnalysis(BiobbObject):
 
         # Without sandbox the workflow writes in the current directory: remove what it added there, not the files that were already there
         # Note that the sandbox is already in the temporary files list unless the sandbox is disabled
+        # The outputs are kept, since one may be a file written by the workflow (e.g. an output topology named topology.prmtop)
         if self.disable_sandbox:
-            self.tmp_files.extend(str(Path(unique_dir, entry)) for entry in sorted(set(os.listdir(unique_dir)) - previous_entries))
+            outputs = {Path(path).absolute() for path in self.io_dict['out'].values() if path}
+            self.tmp_files.extend(str(Path(unique_dir, entry)) for entry in sorted(set(os.listdir(unique_dir)) - previous_entries)
+                                  if Path(unique_dir, entry).absolute() not in outputs)
 
         # Move output files to the sandbox and then copy them to host
         self._collect_outputs()

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changes
+
+* [FIX] `input_processing` with an output topology named like the one written by the workflow (e.g. `topology.prmtop`) failed copying the file onto itself (`SameFileError`) and, without sandbox, lost the output topology when the workflow wrote it as a link to the removed input.
+
 ## What's new in version [5.4.0](https://github.com/bioexcel/biobb_mddb/releases/tag/v5.4.0)?
 
 ### Changes
