@@ -1,0 +1,18 @@
+{
+  "@context": "http://schema.org",
+  "@id": "https://github.com/bioexcel/biobb_mddb",
+  "@type": "ItemList",
+  "name": "biobb_mddb",
+  "itemListElement": [
+    {
+      "@type": "SoftwareApplication",
+      "description": "The MDDB Workflow standardizes, validates, and analyzes molecular dynamics projects by converting raw simulation outputs into normalized structure and trajectory files and running automated QA and analysis pipelines.",
+      "name": "MDDB Workflow",
+      "url": "https://github.com/mmb-irb/MDDB-workflow",
+      "applicationCategory": "Computational Biology tool",
+      "citation": "https://mddb-workflow.readthedocs.io/en/latest/",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "softwareVersion": "0.1.15"
+    }
+  ]
+}
