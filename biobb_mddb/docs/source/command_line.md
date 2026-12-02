@@ -6,16 +6,17 @@ biobb_command [-h] --config CONFIG --input_file(s) <input_file(s)> --output_file
 -----------------
 
 
-## Area_per_lipid
+## Mddb_area_per_lipid
 Wrapper of the Membrane area per lipid analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-area_per_lipid -h
+mddb_area_per_lipid -h
 ```
-    usage: area_per_lipid [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
+    usage: mddb_area_per_lipid [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
     
-    Area per lipid of the membrane.
+    Wrapper of the Membrane area per lipid analysis from MDDB workflow module.
+    Calculate the area per lipid in every leaflet of the membrane. The system must include a membrane. Lipids are identified automatically, but non-standard lipid residue names may be forced through the forced_lipids field in the inputs file.
     
     options:
       -h, --help            show this help message and exit
@@ -58,7 +59,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_area_per_lipid.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_area_per_lipid.yml)
 ```python
 properties:
   remove_tmp: true
@@ -66,10 +67,10 @@ properties:
 ```
 #### Command line
 ```python
-area_per_lipid --config config_area_per_lipid.yml --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_area_per_lipid.json
+mddb_area_per_lipid --config config_mddb_area_per_lipid.yml --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_area_per_lipid.json
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_area_per_lipid.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_area_per_lipid.json)
 ```python
 {
   "properties": {
@@ -79,19 +80,20 @@ area_per_lipid --config config_area_per_lipid.yml --input_topology_filepath memb
 ```
 #### Command line
 ```python
-area_per_lipid --config config_area_per_lipid.json --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_area_per_lipid.json
+mddb_area_per_lipid --config config_mddb_area_per_lipid.json --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_area_per_lipid.json
 ```
 
-## Clusters
+## Mddb_clusters
 Wrapper of the Clusters analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-clusters -h
+mddb_clusters -h
 ```
-    usage: clusters [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_ZIP_PATH
+    usage: mddb_clusters [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_ZIP_PATH
     
-    Conformational clustering of every interaction.
+    Wrapper of the Clusters analysis from MDDB workflow module.
+    Cluster the frames of the trajectory according to the conformation of every interaction and find the transitions between clusters. A screenshot is generated for every cluster. Interactions must be defined, either through the interactions property or the inputs file.
     
     options:
       -h, --help            show this help message and exit
@@ -139,7 +141,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_clusters.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_clusters.yml)
 ```python
 properties:
   remove_tmp: true
@@ -147,10 +149,10 @@ properties:
 ```
 #### Command line
 ```python
-clusters --config config_clusters.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
+mddb_clusters --config config_mddb_clusters.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_clusters.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_clusters.json)
 ```python
 {
   "properties": {
@@ -160,19 +162,20 @@ clusters --config config_clusters.yml --input_topology_filepath output_topology.
 ```
 #### Command line
 ```python
-clusters --config config_clusters.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
+mddb_clusters --config config_mddb_clusters.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
 ```
 
-## Dihedral_energies
+## Mddb_dihedral_energies
 Wrapper of the Dihedral energies analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-dihedral_energies -h
+mddb_dihedral_energies -h
 ```
-    usage: dihedral_energies [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
+    usage: mddb_dihedral_energies [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
     
-    Torsion and energy of every dihedral along the trajectory.
+    Wrapper of the Dihedral energies analysis from MDDB workflow module.
+    Calculate the torsion of every dihedral along the trajectory and then the dihedral energies, using the force field parameters in the topology and a sampling of frames.
     
     options:
       -h, --help            show this help message and exit
@@ -215,7 +218,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_dihedral_energies.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_dihedral_energies.yml)
 ```python
 properties:
   remove_tmp: true
@@ -223,10 +226,10 @@ properties:
 ```
 #### Command line
 ```python
-dihedral_energies --config config_dihedral_energies.yml --input_topology_filepath dna_topology.prmtop --input_structure_filepath dna_structure.cif --input_trajectory_filepath dna_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_dihedral_energies.json
+mddb_dihedral_energies --config config_mddb_dihedral_energies.yml --input_topology_filepath dna_topology.prmtop --input_structure_filepath dna_structure.cif --input_trajectory_filepath dna_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_dihedral_energies.json
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_dihedral_energies.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_dihedral_energies.json)
 ```python
 {
   "properties": {
@@ -236,19 +239,20 @@ dihedral_energies --config config_dihedral_energies.yml --input_topology_filepat
 ```
 #### Command line
 ```python
-dihedral_energies --config config_dihedral_energies.json --input_topology_filepath dna_topology.prmtop --input_structure_filepath dna_structure.cif --input_trajectory_filepath dna_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_dihedral_energies.json
+mddb_dihedral_energies --config config_mddb_dihedral_energies.json --input_topology_filepath dna_topology.prmtop --input_structure_filepath dna_structure.cif --input_trajectory_filepath dna_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_dihedral_energies.json
 ```
 
-## Distance_per_residue
+## Mddb_distance_per_residue
 Wrapper of the Distance per residue analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-distance_per_residue -h
+mddb_distance_per_residue -h
 ```
-    usage: distance_per_residue [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_ZIP_PATH
+    usage: mddb_distance_per_residue [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_ZIP_PATH
     
-    Average and standard deviation of the distance between interface residues.
+    Wrapper of the Distance per residue analysis from MDDB workflow module.
+    Calculate the average and standard deviation of the distance between every pair of residues in the interface of every interaction, using a sampling of frames. Interactions must be defined, either through the interactions property or the inputs file.
     
     options:
       -h, --help            show this help message and exit
@@ -292,7 +296,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_distance_per_residue.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_distance_per_residue.yml)
 ```python
 properties:
   remove_tmp: true
@@ -300,10 +304,10 @@ properties:
 ```
 #### Command line
 ```python
-distance_per_residue --config config_distance_per_residue.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
+mddb_distance_per_residue --config config_mddb_distance_per_residue.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_distance_per_residue.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_distance_per_residue.json)
 ```python
 {
   "properties": {
@@ -313,19 +317,20 @@ distance_per_residue --config config_distance_per_residue.yml --input_topology_f
 ```
 #### Command line
 ```python
-distance_per_residue --config config_distance_per_residue.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
+mddb_distance_per_residue --config config_mddb_distance_per_residue.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
 ```
 
-## Energies
+## Mddb_energies
 Wrapper of the Energies analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-energies -h
+mddb_energies -h
 ```
-    usage: energies [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_ZIP_PATH
+    usage: mddb_energies [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_ZIP_PATH
     
-    Electrostatic and van der Waals energies in the interface of every interaction.
+    Wrapper of the Energies analysis from MDDB workflow module.
+    Calculate the electrostatic and van der Waals energies between the agents of every interaction, per residue, using a sampling of frames. Atom charges are mined from the topology. Interactions must be defined, either through the interactions property or the inputs file.
     
     options:
       -h, --help            show this help message and exit
@@ -371,7 +376,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_energies.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_energies.yml)
 ```python
 properties:
   energies_engine: gridfree
@@ -380,10 +385,10 @@ properties:
 ```
 #### Command line
 ```python
-energies --config config_energies.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
+mddb_energies --config config_mddb_energies.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_energies.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_energies.json)
 ```python
 {
   "properties": {
@@ -394,19 +399,20 @@ energies --config config_energies.yml --input_topology_filepath output_topology.
 ```
 #### Command line
 ```python
-energies --config config_energies.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
+mddb_energies --config config_mddb_energies.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
 ```
 
-## Helical_parameters
+## Mddb_helical_parameters
 Wrapper of the Helical parameters analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-helical_parameters -h
+mddb_helical_parameters -h
 ```
-    usage: helical_parameters [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_ZIP_PATH
+    usage: mddb_helical_parameters [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_ZIP_PATH
     
-    Helical parameters of nucleic acids.
+    Wrapper of the Helical parameters analysis from MDDB workflow module.
+    Calculate the helical parameters, backbone torsions and stiffness of double stranded nucleic acids using Curves+ and Canal. The system must include nucleic acids.
     
     options:
       -h, --help            show this help message and exit
@@ -449,7 +455,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_helical_parameters.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_helical_parameters.yml)
 ```python
 properties:
   remove_tmp: true
@@ -457,10 +463,10 @@ properties:
 ```
 #### Command line
 ```python
-helical_parameters --config config_helical_parameters.yml --input_topology_filepath dna_topology.prmtop --input_structure_filepath dna_structure.cif --input_trajectory_filepath dna_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
+mddb_helical_parameters --config config_mddb_helical_parameters.yml --input_topology_filepath dna_topology.prmtop --input_structure_filepath dna_structure.cif --input_trajectory_filepath dna_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_helical_parameters.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_helical_parameters.json)
 ```python
 {
   "properties": {
@@ -470,19 +476,20 @@ helical_parameters --config config_helical_parameters.yml --input_topology_filep
 ```
 #### Command line
 ```python
-helical_parameters --config config_helical_parameters.json --input_topology_filepath dna_topology.prmtop --input_structure_filepath dna_structure.cif --input_trajectory_filepath dna_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
+mddb_helical_parameters --config config_mddb_helical_parameters.json --input_topology_filepath dna_topology.prmtop --input_structure_filepath dna_structure.cif --input_trajectory_filepath dna_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
 ```
 
-## Hydrogen_bonds
+## Mddb_hydrogen_bonds
 Wrapper of the Hydrogen bonds analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-hydrogen_bonds -h
+mddb_hydrogen_bonds -h
 ```
-    usage: hydrogen_bonds [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_ZIP_PATH
+    usage: mddb_hydrogen_bonds [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_ZIP_PATH
     
-    Hydrogen bonds in the interface of every interaction.
+    Wrapper of the Hydrogen bonds analysis from MDDB workflow module.
+    Find the hydrogen bonds between the agents of every interaction along the trajectory. Interactions must be defined, either through the interactions property or the inputs file.
     
     options:
       -h, --help            show this help message and exit
@@ -527,7 +534,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_hydrogen_bonds.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_hydrogen_bonds.yml)
 ```python
 properties:
   remove_tmp: true
@@ -535,10 +542,10 @@ properties:
 ```
 #### Command line
 ```python
-hydrogen_bonds --config config_hydrogen_bonds.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
+mddb_hydrogen_bonds --config config_mddb_hydrogen_bonds.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_hydrogen_bonds.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_hydrogen_bonds.json)
 ```python
 {
   "properties": {
@@ -548,19 +555,20 @@ hydrogen_bonds --config config_hydrogen_bonds.yml --input_topology_filepath outp
 ```
 #### Command line
 ```python
-hydrogen_bonds --config config_hydrogen_bonds.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
+mddb_hydrogen_bonds --config config_mddb_hydrogen_bonds.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
 ```
 
-## Input_processing
+## Mddb_input_processing
 Wrapper of the Input processing steps from MDDB workflow module.
 ### Get help
 Command:
 ```python
-input_processing -h
+mddb_input_processing -h
 ```
-    usage: input_processing [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH --output_topology_filepath OUTPUT_TOPOLOGY_FILEPATH --output_trajectory_filepath OUTPUT_TRAJECTORY_FILEPATH --output_structure_filepath OUTPUT_STRUCTURE_FILEPATH
+    usage: mddb_input_processing [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH --output_topology_filepath OUTPUT_TOPOLOGY_FILEPATH --output_trajectory_filepath OUTPUT_TRAJECTORY_FILEPATH --output_structure_filepath OUTPUT_STRUCTURE_FILEPATH
     
-    Process raw input files using the MDDB workflow.
+    Wrapper of the Input processing steps from MDDB workflow module.
+    Process input raw files by converting, filtering, imaging, fitting, and finally quality-checking the output files.
     
     options:
       -h, --help            show this help message and exit
@@ -604,7 +612,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_input_processing.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_input_processing.yml)
 ```python
 properties:
   filter: false
@@ -615,10 +623,10 @@ properties:
 ```
 #### Command line
 ```python
-input_processing --config config_input_processing.yml --input_topology_filepath input_topology.top --input_trajectory_filepath input_trajectory.dcd --output_topology_filepath output_topology.prmtop --output_trajectory_filepath output_trajectory.xtc --output_structure_filepath output_structure.cif
+mddb_input_processing --config config_mddb_input_processing.yml --input_topology_filepath input_topology.top --input_trajectory_filepath input_trajectory.dcd --output_topology_filepath output_topology.prmtop --output_trajectory_filepath output_trajectory.xtc --output_structure_filepath output_structure.cif
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_input_processing.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_input_processing.json)
 ```python
 {
   "properties": {
@@ -631,19 +639,20 @@ input_processing --config config_input_processing.yml --input_topology_filepath 
 ```
 #### Command line
 ```python
-input_processing --config config_input_processing.json --input_topology_filepath input_topology.top --input_trajectory_filepath input_trajectory.dcd --output_topology_filepath output_topology.prmtop --output_trajectory_filepath output_trajectory.xtc --output_structure_filepath output_structure.cif
+mddb_input_processing --config config_mddb_input_processing.json --input_topology_filepath input_topology.top --input_trajectory_filepath input_trajectory.dcd --output_topology_filepath output_topology.prmtop --output_trajectory_filepath output_trajectory.xtc --output_structure_filepath output_structure.cif
 ```
 
-## Lipid_interactions
+## Mddb_lipid_interactions
 Wrapper of the Membrane lipid-protein interactions analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-lipid_interactions -h
+mddb_lipid_interactions -h
 ```
-    usage: lipid_interactions [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
+    usage: mddb_lipid_interactions [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
     
-    Contacts between lipids and other residues.
+    Wrapper of the Membrane lipid-protein interactions analysis from MDDB workflow module.
+    Calculate the frequency of contacts between every residue and every type of lipid, using a sampling of frames. The system must include a membrane. Lipids are identified automatically, but non-standard lipid residue names may be forced through the forced_lipids field in the inputs file.
     
     options:
       -h, --help            show this help message and exit
@@ -686,7 +695,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_lipid_interactions.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_lipid_interactions.yml)
 ```python
 properties:
   remove_tmp: true
@@ -694,10 +703,10 @@ properties:
 ```
 #### Command line
 ```python
-lipid_interactions --config config_lipid_interactions.yml --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_lipid_interactions.json
+mddb_lipid_interactions --config config_mddb_lipid_interactions.yml --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_lipid_interactions.json
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_lipid_interactions.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_lipid_interactions.json)
 ```python
 {
   "properties": {
@@ -707,19 +716,20 @@ lipid_interactions --config config_lipid_interactions.yml --input_topology_filep
 ```
 #### Command line
 ```python
-lipid_interactions --config config_lipid_interactions.json --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_lipid_interactions.json
+mddb_lipid_interactions --config config_mddb_lipid_interactions.json --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_lipid_interactions.json
 ```
 
-## Lipid_order
+## Mddb_lipid_order
 Wrapper of the Membrane lipid order analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-lipid_order -h
+mddb_lipid_order -h
 ```
-    usage: lipid_order [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
+    usage: mddb_lipid_order [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
     
-    Lipid tail order parameters.
+    Wrapper of the Membrane lipid order analysis from MDDB workflow module.
+    Calculate the order parameters of lipid tails in the membrane, using a sampling of frames. The system must include a membrane. Lipids are identified automatically, but non-standard lipid residue names may be forced through the forced_lipids field in the inputs file.
     
     options:
       -h, --help            show this help message and exit
@@ -762,7 +772,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_lipid_order.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_lipid_order.yml)
 ```python
 properties:
   remove_tmp: true
@@ -770,10 +780,10 @@ properties:
 ```
 #### Command line
 ```python
-lipid_order --config config_lipid_order.yml --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_lipid_order.json
+mddb_lipid_order --config config_mddb_lipid_order.yml --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_lipid_order.json
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_lipid_order.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_lipid_order.json)
 ```python
 {
   "properties": {
@@ -783,19 +793,20 @@ lipid_order --config config_lipid_order.yml --input_topology_filepath membrane_t
 ```
 #### Command line
 ```python
-lipid_order --config config_lipid_order.json --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_lipid_order.json
+mddb_lipid_order --config config_mddb_lipid_order.json --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_lipid_order.json
 ```
 
-## Markov
+## Mddb_markov
 Wrapper of the Markov State Model analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-markov -h
+mddb_markov -h
 ```
-    usage: markov [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH --input_populations_filepath INPUT_POPULATIONS_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] --output_analysis_filepath OUTPUT_ANALYSIS_FILEPATH [--output_screenshots_zip_path OUTPUT_SCREENSHOTS_ZIP_PATH]
+    usage: mddb_markov [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH --input_populations_filepath INPUT_POPULATIONS_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] --output_analysis_filepath OUTPUT_ANALYSIS_FILEPATH [--output_screenshots_zip_path OUTPUT_SCREENSHOTS_ZIP_PATH]
     
-    Data to represent a Markov State Model (MSM).
+    Wrapper of the Markov State Model analysis from MDDB workflow module.
+    Find the most populated frames of a Markov State Model (MSM) and calculate the RMSD matrix between them.
     
     options:
       -h, --help            show this help message and exit
@@ -845,7 +856,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_markov.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_markov.yml)
 ```python
 properties:
   remove_tmp: true
@@ -853,10 +864,10 @@ properties:
 ```
 #### Command line
 ```python
-markov --config config_markov.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_populations_filepath populations.json --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_markov.json --output_screenshots_zip_path output.zip
+mddb_markov --config config_mddb_markov.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_populations_filepath populations.json --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_markov.json --output_screenshots_zip_path output.zip
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_markov.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_markov.json)
 ```python
 {
   "properties": {
@@ -866,19 +877,20 @@ markov --config config_markov.yml --input_topology_filepath output_topology.prmt
 ```
 #### Command line
 ```python
-markov --config config_markov.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_populations_filepath populations.json --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_markov.json --output_screenshots_zip_path output.zip
+mddb_markov --config config_mddb_markov.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_populations_filepath populations.json --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_markov.json --output_screenshots_zip_path output.zip
 ```
 
-## Membrane_channels
+## Mddb_membrane_channels
 Wrapper of the Membrane channels analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-membrane_channels -h
+mddb_membrane_channels -h
 ```
-    usage: membrane_channels [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
+    usage: mddb_membrane_channels [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
     
-    Channels across the membrane.
+    Wrapper of the Membrane channels analysis from MDDB workflow module.
+    Find channels in transmembrane proteins and calculate their radius profile, using a sampling of frames. The system must include a membrane. Lipids are identified automatically, but non-standard lipid residue names may be forced through the forced_lipids field in the inputs file.
     
     options:
       -h, --help            show this help message and exit
@@ -921,7 +933,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_membrane_channels.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_membrane_channels.yml)
 ```python
 properties:
   remove_tmp: true
@@ -929,10 +941,10 @@ properties:
 ```
 #### Command line
 ```python
-membrane_channels --config config_membrane_channels.yml --input_topology_filepath channel_topology.tpr --input_structure_filepath channel_structure.cif --input_trajectory_filepath channel_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath output.json
+mddb_membrane_channels --config config_mddb_membrane_channels.yml --input_topology_filepath channel_topology.tpr --input_structure_filepath channel_structure.cif --input_trajectory_filepath channel_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath output.json
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_membrane_channels.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_membrane_channels.json)
 ```python
 {
   "properties": {
@@ -942,19 +954,20 @@ membrane_channels --config config_membrane_channels.yml --input_topology_filepat
 ```
 #### Command line
 ```python
-membrane_channels --config config_membrane_channels.json --input_topology_filepath channel_topology.tpr --input_structure_filepath channel_structure.cif --input_trajectory_filepath channel_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath output.json
+mddb_membrane_channels --config config_mddb_membrane_channels.json --input_topology_filepath channel_topology.tpr --input_structure_filepath channel_structure.cif --input_trajectory_filepath channel_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath output.json
 ```
 
-## Membrane_density
+## Mddb_membrane_density
 Wrapper of the Membrane density analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-membrane_density -h
+mddb_membrane_density -h
 ```
-    usage: membrane_density [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
+    usage: mddb_membrane_density [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
     
-    Density profile of membrane components along the membrane normal.
+    Wrapper of the Membrane density analysis from MDDB workflow module.
+    Calculate the density profile of the membrane components and other molecules along the membrane normal, using a sampling of frames. The system must include a membrane. Lipids are identified automatically, but non-standard lipid residue names may be forced through the forced_lipids field in the inputs file.
     
     options:
       -h, --help            show this help message and exit
@@ -997,7 +1010,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_membrane_density.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_membrane_density.yml)
 ```python
 properties:
   remove_tmp: true
@@ -1005,10 +1018,10 @@ properties:
 ```
 #### Command line
 ```python
-membrane_density --config config_membrane_density.yml --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_membrane_density.json
+mddb_membrane_density --config config_mddb_membrane_density.yml --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_membrane_density.json
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_membrane_density.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_membrane_density.json)
 ```python
 {
   "properties": {
@@ -1018,19 +1031,20 @@ membrane_density --config config_membrane_density.yml --input_topology_filepath 
 ```
 #### Command line
 ```python
-membrane_density --config config_membrane_density.json --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_membrane_density.json
+mddb_membrane_density --config config_mddb_membrane_density.json --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_membrane_density.json
 ```
 
-## Membrane_thickness
+## Mddb_membrane_thickness
 Wrapper of the Membrane thickness analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-membrane_thickness -h
+mddb_membrane_thickness -h
 ```
-    usage: membrane_thickness [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
+    usage: mddb_membrane_thickness [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
     
-    Membrane thickness along the trajectory.
+    Wrapper of the Membrane thickness analysis from MDDB workflow module.
+    Calculate the membrane thickness as the distance between leaflet phosphate planes along the trajectory, using a sampling of frames. The system must include a membrane. Lipids are identified automatically, but non-standard lipid residue names may be forced through the forced_lipids field in the inputs file.
     
     options:
       -h, --help            show this help message and exit
@@ -1073,7 +1087,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_membrane_thickness.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_membrane_thickness.yml)
 ```python
 properties:
   remove_tmp: true
@@ -1081,10 +1095,10 @@ properties:
 ```
 #### Command line
 ```python
-membrane_thickness --config config_membrane_thickness.yml --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_membrane_thickness.json
+mddb_membrane_thickness --config config_mddb_membrane_thickness.yml --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_membrane_thickness.json
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_membrane_thickness.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_membrane_thickness.json)
 ```python
 {
   "properties": {
@@ -1094,19 +1108,20 @@ membrane_thickness --config config_membrane_thickness.yml --input_topology_filep
 ```
 #### Command line
 ```python
-membrane_thickness --config config_membrane_thickness.json --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_membrane_thickness.json
+mddb_membrane_thickness --config config_mddb_membrane_thickness.json --input_topology_filepath membrane_topology.tpr --input_structure_filepath membrane_structure.cif --input_trajectory_filepath membrane_trajectory.xtc --input_inputs_filepath membrane_inputs.json --output_analysis_filepath ref_membrane_thickness.json
 ```
 
-## Pca
+## Mddb_pca
 Wrapper of the Principal component analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-pca -h
+mddb_pca -h
 ```
-    usage: pca [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] --output_analysis_filepath OUTPUT_ANALYSIS_FILEPATH [--output_projections_zip_path OUTPUT_PROJECTIONS_ZIP_PATH]
+    usage: mddb_pca [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] --output_analysis_filepath OUTPUT_ANALYSIS_FILEPATH [--output_projections_zip_path OUTPUT_PROJECTIONS_ZIP_PATH]
     
-    Principal component analysis (PCA) of the trajectory.
+    Wrapper of the Principal component analysis from MDDB workflow module.
+    Calculate the principal components of the trajectory motion and the projection of the trajectory over the main components, using a sampling of frames.
     
     options:
       -h, --help            show this help message and exit
@@ -1155,7 +1170,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_pca.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_pca.yml)
 ```python
 properties:
   remove_tmp: true
@@ -1163,10 +1178,10 @@ properties:
 ```
 #### Command line
 ```python
-pca --config config_pca.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_pca.json --output_projections_zip_path output.zip
+mddb_pca --config config_mddb_pca.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_pca.json --output_projections_zip_path output.zip
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_pca.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_pca.json)
 ```python
 {
   "properties": {
@@ -1176,19 +1191,20 @@ pca --config config_pca.yml --input_topology_filepath output_topology.prmtop --i
 ```
 #### Command line
 ```python
-pca --config config_pca.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_pca.json --output_projections_zip_path output.zip
+mddb_pca --config config_mddb_pca.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_pca.json --output_projections_zip_path output.zip
 ```
 
-## Pockets
+## Mddb_pockets
 Wrapper of the Pockets analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-pockets -h
+mddb_pockets -h
 ```
-    usage: pockets [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] --output_analysis_filepath OUTPUT_ANALYSIS_FILEPATH [--output_pockets_zip_path OUTPUT_POCKETS_ZIP_PATH]
+    usage: mddb_pockets [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] --output_analysis_filepath OUTPUT_ANALYSIS_FILEPATH [--output_pockets_zip_path OUTPUT_POCKETS_ZIP_PATH]
     
-    Pockets and their volume along the trajectory.
+    Wrapper of the Pockets analysis from MDDB workflow module.
+    Find the most persistent pockets in the system using fpocket and mdpocket and calculate their volume along the trajectory, using a sampling of frames. The analysis is skipped if there are atoms under periodic boundary conditions.
     
     options:
       -h, --help            show this help message and exit
@@ -1235,7 +1251,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_pockets.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_pockets.yml)
 ```python
 properties:
   remove_tmp: true
@@ -1243,10 +1259,10 @@ properties:
 ```
 #### Command line
 ```python
-pockets --config config_pockets.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_pockets.json --output_pockets_zip_path output.zip
+mddb_pockets --config config_mddb_pockets.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_pockets.json --output_pockets_zip_path output.zip
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_pockets.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_pockets.json)
 ```python
 {
   "properties": {
@@ -1256,19 +1272,20 @@ pockets --config config_pockets.yml --input_topology_filepath output_topology.pr
 ```
 #### Command line
 ```python
-pockets --config config_pockets.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_pockets.json --output_pockets_zip_path output.zip
+mddb_pockets --config config_mddb_pockets.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_pockets.json --output_pockets_zip_path output.zip
 ```
 
-## Rgyr
+## Mddb_rgyr
 Wrapper of the Radius of gyration analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-rgyr -h
+mddb_rgyr -h
 ```
-    usage: rgyr [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
+    usage: mddb_rgyr [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
     
-    Radius of gyration along the trajectory.
+    Wrapper of the Radius of gyration analysis from MDDB workflow module.
+    Calculate the radius of gyration of the system along the trajectory, using a sampling of frames.
     
     options:
       -h, --help            show this help message and exit
@@ -1312,7 +1329,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_rgyr.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_rgyr.yml)
 ```python
 properties:
   remove_tmp: true
@@ -1320,10 +1337,10 @@ properties:
 ```
 #### Command line
 ```python
-rgyr --config config_rgyr.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_rgyr.json
+mddb_rgyr --config config_mddb_rgyr.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_rgyr.json
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_rgyr.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_rgyr.json)
 ```python
 {
   "properties": {
@@ -1333,19 +1350,20 @@ rgyr --config config_rgyr.yml --input_topology_filepath output_topology.prmtop -
 ```
 #### Command line
 ```python
-rgyr --config config_rgyr.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_rgyr.json
+mddb_rgyr --config config_mddb_rgyr.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_rgyr.json
 ```
 
-## Rmsd_pairwise
+## Mddb_rmsd_pairwise
 Wrapper of the RMSD pairwise analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-rmsd_pairwise -h
+mddb_rmsd_pairwise -h
 ```
-    usage: rmsd_pairwise [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_ZIP_PATH
+    usage: mddb_rmsd_pairwise [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_ZIP_PATH
     
-    RMSD between every pair of frames.
+    Wrapper of the RMSD pairwise analysis from MDDB workflow module.
+    Calculate the RMSD between every pair of frames for the overall structure and for the interface of every interaction, using a sampling of frames.
     
     options:
       -h, --help            show this help message and exit
@@ -1390,7 +1408,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_rmsd_pairwise.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_rmsd_pairwise.yml)
 ```python
 properties:
   remove_tmp: true
@@ -1398,10 +1416,10 @@ properties:
 ```
 #### Command line
 ```python
-rmsd_pairwise --config config_rmsd_pairwise.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
+mddb_rmsd_pairwise --config config_mddb_rmsd_pairwise.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_rmsd_pairwise.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_rmsd_pairwise.json)
 ```python
 {
   "properties": {
@@ -1411,19 +1429,20 @@ rmsd_pairwise --config config_rmsd_pairwise.yml --input_topology_filepath output
 ```
 #### Command line
 ```python
-rmsd_pairwise --config config_rmsd_pairwise.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
+mddb_rmsd_pairwise --config config_mddb_rmsd_pairwise.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_zip_path output.zip
 ```
 
-## Rmsd_per_residue
+## Mddb_rmsd_per_residue
 Wrapper of the RMSD per residue analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-rmsd_per_residue -h
+mddb_rmsd_per_residue -h
 ```
-    usage: rmsd_per_residue [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
+    usage: mddb_rmsd_per_residue [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
     
-    Average and standard deviation of the RMSD per residue.
+    Wrapper of the RMSD per residue analysis from MDDB workflow module.
+    Calculate average and standard deviation RMSD per residue for every residue in a system using a sampling of frames along the trajectory.
     
     options:
       -h, --help            show this help message and exit
@@ -1467,13 +1486,13 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_rmsd_per_residue.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_rmsd_per_residue.yml)
 ```python
 properties:
   remove_tmp: true
 
 ```
-#### [Docker config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_rmsd_per_residue_docker.yml)
+#### [Docker config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_rmsd_per_residue_docker.yml)
 ```python
 properties:
   container_image: ghcr.io/mmb-irb/mddb_wf:latest
@@ -1484,10 +1503,10 @@ properties:
 ```
 #### Command line
 ```python
-rmsd_per_residue --config config_rmsd_per_residue.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_rmsd_per_residue.json
+mddb_rmsd_per_residue --config config_mddb_rmsd_per_residue.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_rmsd_per_residue.json
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_rmsd_per_residue.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_rmsd_per_residue.json)
 ```python
 {
   "properties": {
@@ -1495,7 +1514,7 @@ rmsd_per_residue --config config_rmsd_per_residue.yml --input_topology_filepath 
   }
 }
 ```
-#### [Docker config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_rmsd_per_residue_docker.json)
+#### [Docker config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_rmsd_per_residue_docker.json)
 ```python
 {
   "properties": {
@@ -1508,19 +1527,20 @@ rmsd_per_residue --config config_rmsd_per_residue.yml --input_topology_filepath 
 ```
 #### Command line
 ```python
-rmsd_per_residue --config config_rmsd_per_residue.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_rmsd_per_residue.json
+mddb_rmsd_per_residue --config config_mddb_rmsd_per_residue.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_rmsd_per_residue.json
 ```
 
-## Rmsds
+## Mddb_rmsds
 Wrapper of the RMSDs analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-rmsds -h
+mddb_rmsds -h
 ```
-    usage: rmsds [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
+    usage: mddb_rmsds [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
     
-    RMSD along the trajectory against the first frame and the average structure.
+    Wrapper of the RMSDs analysis from MDDB workflow module.
+    Calculate the RMSD of every frame along the trajectory against the first frame and against the average structure for several atom selections (e.g. protein, nucleic acids, ligands).
     
     options:
       -h, --help            show this help message and exit
@@ -1565,7 +1585,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_rmsds.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_rmsds.yml)
 ```python
 properties:
   remove_tmp: true
@@ -1573,10 +1593,10 @@ properties:
 ```
 #### Command line
 ```python
-rmsds --config config_rmsds.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_rmsds.json
+mddb_rmsds --config config_mddb_rmsds.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_rmsds.json
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_rmsds.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_rmsds.json)
 ```python
 {
   "properties": {
@@ -1586,19 +1606,20 @@ rmsds --config config_rmsds.yml --input_topology_filepath output_topology.prmtop
 ```
 #### Command line
 ```python
-rmsds --config config_rmsds.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_rmsds.json
+mddb_rmsds --config config_mddb_rmsds.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_rmsds.json
 ```
 
-## Rmsf
+## Mddb_rmsf
 Wrapper of the Fluctuation analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-rmsf -h
+mddb_rmsf -h
 ```
-    usage: rmsf [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
+    usage: mddb_rmsf [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
     
-    RMSF, the fluctuation of every atom along the trajectory.
+    Wrapper of the Fluctuation analysis from MDDB workflow module.
+    Calculate the root mean square fluctuation (RMSF) of every atom along the trajectory.
     
     options:
       -h, --help            show this help message and exit
@@ -1642,7 +1663,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_rmsf.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_rmsf.yml)
 ```python
 properties:
   remove_tmp: true
@@ -1650,10 +1671,10 @@ properties:
 ```
 #### Command line
 ```python
-rmsf --config config_rmsf.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_rmsf.json
+mddb_rmsf --config config_mddb_rmsf.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_rmsf.json
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_rmsf.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_rmsf.json)
 ```python
 {
   "properties": {
@@ -1663,19 +1684,20 @@ rmsf --config config_rmsf.yml --input_topology_filepath output_topology.prmtop -
 ```
 #### Command line
 ```python
-rmsf --config config_rmsf.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_rmsf.json
+mddb_rmsf --config config_mddb_rmsf.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_rmsf.json
 ```
 
-## Sasa
+## Mddb_sasa
 Wrapper of the Solvent accessible surface analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-sasa -h
+mddb_sasa -h
 ```
-    usage: sasa [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
+    usage: mddb_sasa [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
     
-    Solvent accessible surface area (SASA) per residue.
+    Wrapper of the Solvent accessible surface analysis from MDDB workflow module.
+    Calculate the solvent accessible surface area (SASA) of every residue along the trajectory, using a sampling of frames.
     
     options:
       -h, --help            show this help message and exit
@@ -1719,7 +1741,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_sasa.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_sasa.yml)
 ```python
 properties:
   remove_tmp: true
@@ -1727,10 +1749,10 @@ properties:
 ```
 #### Command line
 ```python
-sasa --config config_sasa.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_sasa.json
+mddb_sasa --config config_mddb_sasa.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_sasa.json
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_sasa.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_sasa.json)
 ```python
 {
   "properties": {
@@ -1740,19 +1762,20 @@ sasa --config config_sasa.yml --input_topology_filepath output_topology.prmtop -
 ```
 #### Command line
 ```python
-sasa --config config_sasa.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_sasa.json
+mddb_sasa --config config_mddb_sasa.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_sasa.json
 ```
 
-## Tmscores
+## Mddb_tmscores
 Wrapper of the TM scores analysis from MDDB workflow module.
 ### Get help
 Command:
 ```python
-tmscores -h
+mddb_tmscores -h
 ```
-    usage: tmscores [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
+    usage: mddb_tmscores [-h] [-c CONFIG] --input_topology_filepath INPUT_TOPOLOGY_FILEPATH --input_structure_filepath INPUT_STRUCTURE_FILEPATH --input_trajectory_filepath INPUT_TRAJECTORY_FILEPATH [--input_inputs_filepath INPUT_INPUTS_FILEPATH] -o OUTPUT_ANALYSIS_FILEPATH
     
-    TM scores along the trajectory against the first frame and the average structure.
+    Wrapper of the TM scores analysis from MDDB workflow module.
+    Calculate the TM score of every frame along the trajectory against the first frame and the average structure, using a sampling of frames.
     
     options:
       -h, --help            show this help message and exit
@@ -1796,7 +1819,7 @@ Config parameters for this building block:
 * **container_user_id** (*string*): (None) User number id to be mapped inside the container.
 * **container_shell_path** (*string*): (/bin/bash -c) Path to the binary executable of the container shell.
 ### YAML
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_tmscores.yml)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_tmscores.yml)
 ```python
 properties:
   remove_tmp: true
@@ -1804,10 +1827,10 @@ properties:
 ```
 #### Command line
 ```python
-tmscores --config config_tmscores.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_tmscores.json
+mddb_tmscores --config config_mddb_tmscores.yml --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_tmscores.json
 ```
 ### JSON
-#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_tmscores.json)
+#### [Common config file](https://github.com/bioexcel/biobb_mddb/blob/master/biobb_mddb/test/data/config/config_mddb_tmscores.json)
 ```python
 {
   "properties": {
@@ -1817,5 +1840,5 @@ tmscores --config config_tmscores.yml --input_topology_filepath output_topology.
 ```
 #### Command line
 ```python
-tmscores --config config_tmscores.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_tmscores.json
+mddb_tmscores --config config_mddb_tmscores.json --input_topology_filepath output_topology.prmtop --input_structure_filepath output_structure.cif --input_trajectory_filepath output_trajectory.xtc --input_inputs_filepath inputs_interactions.json --output_analysis_filepath ref_tmscores.json
 ```

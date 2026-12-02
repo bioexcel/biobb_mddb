@@ -4,16 +4,18 @@ BioBB wrappers of the MDDB workflow (`mwf`, repository in `~/libraries/workflow`
 
 ## Generated building blocks
 
-Every analysis block in `biobb_mddb/workflow/` except `input_processing.py` and `common.py` is generated. Do not edit them by hand:
+All blocks are prefixed with `mddb_` (module, launcher function, command, conf.yml entry, schema) and their classes with `Mddb` (e.g. `mddb_pca.py`, `mddb_pca()`, `MddbPca`), to avoid conflicts with other tools. In `utils/specs.py` the `name` and `cls` have no prefix: `generate.py` adds it. Output and reference file names in the tests have no prefix (e.g. `ref_pca.json`).
+
+Every analysis block in `biobb_mddb/workflow/` except `mddb_input_processing.py` and `common.py` is generated. Do not edit them by hand:
 
 - `utils/specs.py`: one entry per block (workflow flag, outputs, properties, test system, flags such as `nondeterministic`, `no_reference` or `standby`).
-- `utils/generate.py`: writes the block modules, their tests (`test/unitests/test_workflow/test_<name>.py`) and the generated part of `test/conf.yml` (everything after `rmsds:`; entries before it are written by hand).
-- `utils/make_refs.py <workdir> [--write-refs] <names>`: runs blocks with their `conf.yml` entry and compares outputs with references, or writes them.
+- `utils/generate.py`: writes the block modules, their tests (`test/unitests/test_workflow/test_mddb_<name>.py`) and the generated part of `test/conf.yml` (everything after `mddb_rmsds:`; entries before it are written by hand).
+- `utils/make_refs.py <workdir> [--write-refs] <names>` (block names with prefix, e.g. `mddb_pca`): runs blocks with their `conf.yml` entry and compares outputs with references, or writes them.
 - The shared logic (staging inputs, inputs file, collecting outputs, container command) is in `biobb_mddb/workflow/common.py`.
 
 After changing specs: `python3 utils/generate.py`, then update `workflow/__init__.py`, `setup.py`, `docs/source/workflow.rst` and `json_schemas/biobb_mddb.json` if blocks were added or removed, and rerun the utils_biobb generators.
 
-`allostery` and `chemical_shifts` are in stand by (Compass and LEGOLAS are not fully integrated in the workflow): their modules and tests exist but tests are skipped and they are not registered in `__init__`, `setup.py`, docs or `biobb_mddb.json`.
+`mddb_allostery` and `mddb_chemical_shifts` are in stand by (Compass and LEGOLAS are not fully integrated in the workflow): their modules and tests exist but tests are skipped and they are not registered in `__init__`, `setup.py`, docs or `biobb_mddb.json`.
 
 ## Derived files (utils_biobb)
 

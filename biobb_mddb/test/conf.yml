@@ -1,7 +1,7 @@
 global_properties:
   working_dir_path: /tmp/biobb/unitests
 
-input_processing:
+mddb_input_processing:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/input_topology.top
     input_trajectory_filepath: file:test_data_dir/workflow/input_trajectory.dcd
@@ -17,7 +17,7 @@ input_processing:
     fit: false
     remove_tmp: true
 
-rmsd_per_residue_docker:
+mddb_rmsd_per_residue_docker:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -30,7 +30,7 @@ rmsd_per_residue_docker:
     container_image: ghcr.io/mmb-irb/mddb_wf:latest
     container_user_id: '1001'
 
-rmsds:
+mddb_rmsds:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -40,7 +40,7 @@ rmsds:
   properties:
     remove_tmp: true
 
-tmscores:
+mddb_tmscores:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -50,7 +50,7 @@ tmscores:
   properties:
     remove_tmp: true
 
-rmsf:
+mddb_rmsf:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -60,7 +60,7 @@ rmsf:
   properties:
     remove_tmp: true
 
-rgyr:
+mddb_rgyr:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -70,7 +70,7 @@ rgyr:
   properties:
     remove_tmp: true
 
-pca:
+mddb_pca:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -81,7 +81,7 @@ pca:
   properties:
     remove_tmp: true
 
-rmsd_per_residue:
+mddb_rmsd_per_residue:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -91,7 +91,7 @@ rmsd_per_residue:
   properties:
     remove_tmp: true
 
-rmsd_pairwise:
+mddb_rmsd_pairwise:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -101,7 +101,7 @@ rmsd_pairwise:
   properties:
     remove_tmp: true
 
-clusters:
+mddb_clusters:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -111,7 +111,7 @@ clusters:
   properties:
     remove_tmp: true
 
-distance_per_residue:
+mddb_distance_per_residue:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -121,7 +121,7 @@ distance_per_residue:
   properties:
     remove_tmp: true
 
-hydrogen_bonds:
+mddb_hydrogen_bonds:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -131,7 +131,7 @@ hydrogen_bonds:
   properties:
     remove_tmp: true
 
-sasa:
+mddb_sasa:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -141,7 +141,7 @@ sasa:
   properties:
     remove_tmp: true
 
-energies:
+mddb_energies:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -152,7 +152,7 @@ energies:
     remove_tmp: true
     energies_engine: gridfree
 
-dihedral_energies:
+mddb_dihedral_energies:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/dna_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/dna_structure.cif
@@ -162,7 +162,7 @@ dihedral_energies:
   properties:
     remove_tmp: true
 
-pockets:
+mddb_pockets:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -173,7 +173,7 @@ pockets:
   properties:
     remove_tmp: true
 
-allostery:
+mddb_allostery:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -183,7 +183,7 @@ allostery:
   properties:
     remove_tmp: true
 
-chemical_shifts:
+mddb_chemical_shifts:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -193,7 +193,7 @@ chemical_shifts:
   properties:
     remove_tmp: true
 
-helical_parameters:
+mddb_helical_parameters:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/dna_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/dna_structure.cif
@@ -202,7 +202,7 @@ helical_parameters:
   properties:
     remove_tmp: true
 
-markov:
+mddb_markov:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/output_topology.prmtop
     input_structure_filepath: file:test_data_dir/workflow/output_structure.cif
@@ -214,7 +214,7 @@ markov:
   properties:
     remove_tmp: true
 
-membrane_density:
+mddb_membrane_density:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/membrane_topology.tpr
     input_structure_filepath: file:test_data_dir/workflow/membrane_structure.cif
@@ -225,7 +225,7 @@ membrane_density:
   properties:
     remove_tmp: true
 
-membrane_thickness:
+mddb_membrane_thickness:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/membrane_topology.tpr
     input_structure_filepath: file:test_data_dir/workflow/membrane_structure.cif
@@ -236,7 +236,7 @@ membrane_thickness:
   properties:
     remove_tmp: true
 
-area_per_lipid:
+mddb_area_per_lipid:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/membrane_topology.tpr
     input_structure_filepath: file:test_data_dir/workflow/membrane_structure.cif
@@ -247,7 +247,7 @@ area_per_lipid:
   properties:
     remove_tmp: true
 
-lipid_order:
+mddb_lipid_order:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/membrane_topology.tpr
     input_structure_filepath: file:test_data_dir/workflow/membrane_structure.cif
@@ -258,7 +258,7 @@ lipid_order:
   properties:
     remove_tmp: true
 
-lipid_interactions:
+mddb_lipid_interactions:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/membrane_topology.tpr
     input_structure_filepath: file:test_data_dir/workflow/membrane_structure.cif
@@ -269,7 +269,7 @@ lipid_interactions:
   properties:
     remove_tmp: true
 
-membrane_channels:
+mddb_membrane_channels:
   paths:
     input_topology_filepath: file:test_data_dir/workflow/channel_topology.tpr
     input_structure_filepath: file:test_data_dir/workflow/channel_structure.cif

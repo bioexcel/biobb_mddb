@@ -9,165 +9,165 @@
     "version": "5.4.0",
     "tools": [
         {
-            "block": "AreaPerLipid",
+            "block": "MddbAreaPerLipid",
             "tool": "MDDB workflow",
             "desc": "Area per lipid of the membrane.",
-            "exec": "area_per_lipid",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.area_per_lipid"
+            "exec": "mddb_area_per_lipid",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_area_per_lipid"
         },
         {
-            "block": "Clusters",
+            "block": "MddbClusters",
             "tool": "MDDB workflow",
             "desc": "Conformational clustering of every interaction.",
-            "exec": "clusters",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.clusters"
+            "exec": "mddb_clusters",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_clusters"
         },
         {
-            "block": "DihedralEnergies",
+            "block": "MddbDihedralEnergies",
             "tool": "MDDB workflow",
             "desc": "Torsion and energy of every dihedral along the trajectory.",
-            "exec": "dihedral_energies",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.dihedral_energies"
+            "exec": "mddb_dihedral_energies",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_dihedral_energies"
         },
         {
-            "block": "DistancePerResidue",
+            "block": "MddbDistancePerResidue",
             "tool": "MDDB workflow",
             "desc": "Average and standard deviation of the distance between interface residues.",
-            "exec": "distance_per_residue",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.distance_per_residue"
+            "exec": "mddb_distance_per_residue",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_distance_per_residue"
         },
         {
-            "block": "Energies",
+            "block": "MddbEnergies",
             "tool": "MDDB workflow",
             "desc": "Electrostatic and van der Waals energies in the interface of every interaction.",
-            "exec": "energies",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.energies"
+            "exec": "mddb_energies",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_energies"
         },
         {
-            "block": "HelicalParameters",
+            "block": "MddbHelicalParameters",
             "tool": "MDDB workflow",
             "desc": "Helical parameters of nucleic acids.",
-            "exec": "helical_parameters",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.helical_parameters"
+            "exec": "mddb_helical_parameters",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_helical_parameters"
         },
         {
-            "block": "HydrogenBonds",
+            "block": "MddbHydrogenBonds",
             "tool": "MDDB workflow",
             "desc": "Hydrogen bonds in the interface of every interaction.",
-            "exec": "hydrogen_bonds",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.hydrogen_bonds"
+            "exec": "mddb_hydrogen_bonds",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_hydrogen_bonds"
         },
         {
-            "block": "InputProcessing",
+            "block": "MddbInputProcessing",
             "tool": "MDDB workflow",
             "desc": "Process input raw files by converting, filtering, imaging, fitting, and finally quality-checking the output files.",
-            "exec": "input_processing",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.input_processing"
+            "exec": "mddb_input_processing",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_input_processing"
         },
         {
-            "block": "LipidInteractions",
+            "block": "MddbLipidInteractions",
             "tool": "MDDB workflow",
             "desc": "Contacts between lipids and other residues.",
-            "exec": "lipid_interactions",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.lipid_interactions"
+            "exec": "mddb_lipid_interactions",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_lipid_interactions"
         },
         {
-            "block": "LipidOrder",
+            "block": "MddbLipidOrder",
             "tool": "MDDB workflow",
             "desc": "Lipid tail order parameters.",
-            "exec": "lipid_order",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.lipid_order"
+            "exec": "mddb_lipid_order",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_lipid_order"
         },
         {
-            "block": "Markov",
+            "block": "MddbMarkov",
             "tool": "MDDB workflow",
             "desc": "Data to represent a Markov State Model (MSM).",
-            "exec": "markov",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.markov"
+            "exec": "mddb_markov",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_markov"
         },
         {
-            "block": "MembraneChannels",
+            "block": "MddbMembraneChannels",
             "tool": "MDDB workflow",
             "desc": "Channels across the membrane.",
-            "exec": "membrane_channels",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.membrane_channels"
+            "exec": "mddb_membrane_channels",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_membrane_channels"
         },
         {
-            "block": "MembraneDensity",
+            "block": "MddbMembraneDensity",
             "tool": "MDDB workflow",
             "desc": "Density profile of membrane components along the membrane normal.",
-            "exec": "membrane_density",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.membrane_density"
+            "exec": "mddb_membrane_density",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_membrane_density"
         },
         {
-            "block": "MembraneThickness",
+            "block": "MddbMembraneThickness",
             "tool": "MDDB workflow",
             "desc": "Membrane thickness along the trajectory.",
-            "exec": "membrane_thickness",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.membrane_thickness"
+            "exec": "mddb_membrane_thickness",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_membrane_thickness"
         },
         {
-            "block": "Pca",
+            "block": "MddbPca",
             "tool": "MDDB workflow",
             "desc": "Principal component analysis (PCA) of the trajectory.",
-            "exec": "pca",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.pca"
+            "exec": "mddb_pca",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_pca"
         },
         {
-            "block": "Pockets",
+            "block": "MddbPockets",
             "tool": "MDDB workflow",
             "desc": "Pockets and their volume along the trajectory.",
-            "exec": "pockets",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.pockets"
+            "exec": "mddb_pockets",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_pockets"
         },
         {
-            "block": "Rgyr",
+            "block": "MddbRgyr",
             "tool": "MDDB workflow",
             "desc": "Radius of gyration along the trajectory.",
-            "exec": "rgyr",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.rgyr"
+            "exec": "mddb_rgyr",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_rgyr"
         },
         {
-            "block": "RmsdPairwise",
+            "block": "MddbRmsdPairwise",
             "tool": "MDDB workflow",
             "desc": "RMSD between every pair of frames.",
-            "exec": "rmsd_pairwise",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.rmsd_pairwise"
+            "exec": "mddb_rmsd_pairwise",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_rmsd_pairwise"
         },
         {
-            "block": "RmsdPerResidue",
+            "block": "MddbRmsdPerResidue",
             "tool": "MDDB workflow",
             "desc": "Average and standard deviation of the RMSD per residue.",
-            "exec": "rmsd_per_residue",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.rmsd_per_residue"
+            "exec": "mddb_rmsd_per_residue",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_rmsd_per_residue"
         },
         {
-            "block": "Rmsds",
+            "block": "MddbRmsds",
             "tool": "MDDB workflow",
             "desc": "RMSD along the trajectory against the first frame and the average structure.",
-            "exec": "rmsds",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.rmsds"
+            "exec": "mddb_rmsds",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_rmsds"
         },
         {
-            "block": "Rmsf",
+            "block": "MddbRmsf",
             "tool": "MDDB workflow",
             "desc": "RMSF, the fluctuation of every atom along the trajectory.",
-            "exec": "rmsf",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.rmsf"
+            "exec": "mddb_rmsf",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_rmsf"
         },
         {
-            "block": "Sasa",
+            "block": "MddbSasa",
             "tool": "MDDB workflow",
             "desc": "Solvent accessible surface area (SASA) per residue.",
-            "exec": "sasa",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.sasa"
+            "exec": "mddb_sasa",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_sasa"
         },
         {
-            "block": "Tmscores",
+            "block": "MddbTmscores",
             "tool": "MDDB workflow",
             "desc": "TM scores along the trajectory against the first frame and the average structure.",
-            "exec": "tmscores",
-            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.tmscores"
+            "exec": "mddb_tmscores",
+            "docs": "https://biobb-mddb.readthedocs.io/en/latest/workflow.html#module-workflow.mddb_tmscores"
         }
     ],
     "dep_pypi": [

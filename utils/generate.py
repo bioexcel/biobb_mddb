@@ -7,7 +7,7 @@ from specs import SPECS, PROPS, INPUT_FIELDS, CLI_ARGS, WF_URL, SAMPLE, REFERENC
 REPO = Path(__file__).resolve().parent.parent
 PKG = REPO / 'biobb_mddb'
 # Blocks written by hand, whose conf.yml entries are kept before the generated ones
-CONF_HEAD_END = '\nrmsds:'
+CONF_HEAD_END = '\nmddb_rmsds:'
 
 # Test system of the blocks: prefix and topology format of its input data files
 TEST_SYSTEMS = {
@@ -16,6 +16,16 @@ TEST_SYSTEMS = {
     'membrane': ('membrane', 'tpr'),
     'channel': ('channel', 'tpr'),
 }
+
+# Prefix of the block names (module, launcher function, command and class), to avoid conflicts with other tools
+PREFIX = 'mddb_'
+CLS_PREFIX = 'Mddb'
+
+
+def block_name(spec):
+    """Block name, used for its module, launcher function, command line and conf.yml entry, e.g. mddb_pca."""
+    return PREFIX + spec['name']
+
 
 EDAM = {'json': 'json (edam:format_3464)', 'zip': 'zip (edam:format_3987)'}
 
@@ -47,7 +57,7 @@ def test_data_names(spec):
 
 
 def output_name(spec, output):
-    """Go from an output to its file name in the tests, e.g. pca.json or pca_projections.zip."""
+    """Go from an output to its file name in the tests, e.g. pca.json or pca_projections.zip (without the block prefix)."""
     key, ext = output[0], output[4]
     suffix = '' if key in ('output_analysis_filepath', 'output_analysis_zip_path') else f'_{key.split("_")[1]}'
     return f'{spec["name"]}{suffix}.{ext}'
@@ -64,7 +74,7 @@ def has_reference(spec, output):
 
 
 def build_module(spec):
-    name, cls, flag = spec['name'], spec['cls'], spec['flag']
+    name, cls, flag = block_name(spec), CLS_PREFIX + spec['cls'], spec['flag']
     data = test_data_names(spec)
     outputs = spec['outputs']
     props = spec['props']
@@ -173,7 +183,7 @@ if __name__ == '__main__':
 
 
 def build_test(spec):
-    name, cls = spec['name'], spec['cls']
+    name, cls = block_name(spec), CLS_PREFIX + spec['cls']
     lines = []
     for output in spec['outputs']:
         key = output[0]
@@ -205,7 +215,7 @@ from biobb_mddb.workflow.{name} import {name}
 
 
 def build_conf(spec):
-    name = spec['name']
+    name = block_name(spec)
     # Slow analyses may be tested with other input files than the samples of their docstring
     data = test_data_names(spec) | spec.get('test_data', {})
     lines = [f'{name}:', '  paths:']
@@ -225,13 +235,14 @@ def build_conf(spec):
 
 
 if __name__ == '__main__':
-    # Optionally pass block names to regenerate only their modules and tests
+    # Optionally pass block names (e.g. mddb_pca) to regenerate only their modules and tests
     only = sys.argv[1:]
     for spec in SPECS:
-        if only and spec['name'] not in only: continue
-        (PKG / 'workflow' / f'{spec["name"]}.py').write_text(build_module(spec))
-        (PKG / 'test' / 'unitests' / 'test_workflow' / f'test_{spec["name"]}.py').write_text(build_test(spec))
-        print(spec['name'])
+        name = block_name(spec)
+        if only and name not in only: continue
+        (PKG / 'workflow' / f'{name}.py').write_text(build_module(spec))
+        (PKG / 'test' / 'unitests' / 'test_workflow' / f'test_{name}.py').write_text(build_test(spec))
+        print(name)
     # Rebuild the generated part of conf.yml, always with all blocks
     conf_filepath = PKG / 'test' / 'conf.yml'
     conf = conf_filepath.read_text()
