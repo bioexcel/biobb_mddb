@@ -1,5 +1,10 @@
 """Run blocks from conf.yml once through biobb. With --write-refs, store reference outputs in test/reference/workflow."""
-import sys, os, shutil, importlib, time, traceback
+import sys
+import os
+import shutil
+import importlib
+import time
+import traceback
 from pathlib import Path
 import yaml
 
@@ -21,8 +26,10 @@ for name in names:
     refs = {}
     for key, value in entry['paths'].items():
         value = value.replace('file:test_data_dir', str(DATA)).replace('file:test_reference_dir', str(REF))
-        if key.startswith('ref_'): refs[key[4:]] = value
-        else: paths[key] = value
+        if key.startswith('ref_'):
+            refs[key[4:]] = value
+        else:
+            paths[key] = value
     func = getattr(importlib.import_module(f'biobb_mddb.workflow.{name}'), name)
     start = time.time()
     try:

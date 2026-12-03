@@ -60,12 +60,14 @@ class MddbAnalysis(BiobbObject):
         Note that the workflow may write outputs with the same name than the input file.
         """
         original_filepath = self.io_dict['in'].get(key)
-        if not original_filepath: return None
+        if not original_filepath:
+            return None
         unique_dir = self.stage_io_dict['unique_dir']
         filename = Path(original_filepath).name
         safe_filename = f'{STAGED_INPUT_PREFIX}{key}{Path(filename).suffix}'
         safe_host_filepath = Path(unique_dir).joinpath(safe_filename)
-        if safe_host_filepath.is_symlink() or safe_host_filepath.exists(): safe_host_filepath.unlink()
+        if safe_host_filepath.is_symlink() or safe_host_filepath.exists():
+            safe_host_filepath.unlink()
         # If the sandbox is disabled then input files are not copied, so we link the original file
         # Otherwise we rename the copy in the sandbox
         # Note that a link to the copy is not enough, since the workflow resolves links before checking names
@@ -85,15 +87,20 @@ class MddbAnalysis(BiobbObject):
         user_inputs_filepath = self.io_dict['in'].get('input_inputs_filepath')
         if user_inputs_filepath:
             with open(user_inputs_filepath) as file:
-                if Path(user_inputs_filepath).suffix == '.json': inputs = json.load(file)
-                else: inputs = yaml.safe_load(file) or {}
+                if Path(user_inputs_filepath).suffix == '.json':
+                    inputs = json.load(file)
+                else:
+                    inputs = yaml.safe_load(file) or {}
         for property_name, field in self.input_fields.items():
             value = getattr(self, property_name)
-            if value is None: continue
+            if value is None:
+                continue
             inputs[field] = value
         for field, value in self.input_defaults.items():
-            if inputs.get(field) is None: inputs[field] = value
-        if len(inputs) == 0: return None
+            if inputs.get(field) is None:
+                inputs[field] = value
+        if len(inputs) == 0:
+            return None
         host_filepath = Path(self.stage_io_dict['unique_dir']).joinpath(BIOBB_INPUTS_FILENAME)
         with open(host_filepath, 'w') as file:
             json.dump(inputs, file, indent=4)
@@ -105,11 +112,13 @@ class MddbAnalysis(BiobbObject):
         arguments = []
         for property_name, flag in self.cli_properties.items():
             value = getattr(self, property_name)
-            if value is None or value is False: continue
+            if value is None or value is False:
+                continue
             arguments += [flag] if value is True else [flag, value]
         for input_key, flag in self.cli_inputs.items():
             staged_filepath = self._stage_input(input_key)
-            if staged_filepath is None: continue
+            if staged_filepath is None:
+                continue
             arguments += [flag, staged_filepath]
         return arguments
 
@@ -125,12 +134,13 @@ class MddbAnalysis(BiobbObject):
         for output_key, (output_type, workflow_filename) in self.outputs.items():
             sandbox_output_filepath = self.sandbox_file(output_key)
             # Optional outputs which were not requested
-            if not sandbox_output_filepath: continue
+            if not sandbox_output_filepath:
+                continue
             if output_type == 'file':
                 workflow_filepaths = glob(str(outputs_directory.joinpath(workflow_filename)))
                 if len(workflow_filepaths) == 0:
                     raise FileNotFoundError(f'The workflow did not generate the expected output file {workflow_filename}. '
-                        f'Check the workflow logs. Outputs directory content: {os.listdir(outputs_directory)}')
+                                            f'Check the workflow logs. Outputs directory content: {os.listdir(outputs_directory)}')
                 if len(workflow_filepaths) > 1:
                     raise RuntimeError(f'There are multiple files which could be the output {output_key}: {", ".join(workflow_filepaths)}')
                 # The output may be the workflow file itself (e.g. an output topology named topology.prmtop)
@@ -149,10 +159,11 @@ class MddbAnalysis(BiobbObject):
                 workflow_filepaths = sorted(glob(str(outputs_directory.joinpath(pattern))))
                 if len(workflow_filepaths) == 0:
                     raise FileNotFoundError(f'The workflow did not generate any output file matching {pattern} in {outputs_directory}. '
-                        'Check the workflow logs.')
+                                            'Check the workflow logs.')
                 fu.log(f'Zip {len(workflow_filepaths)} files --> {sandbox_output_filepath}', self.out_log, self.global_log)
                 fu.zip_list(sandbox_output_filepath, workflow_filepaths, self.out_log)
-            else: raise ValueError(f'Unknown output type {output_type}')
+            else:
+                raise ValueError(f'Unknown output type {output_type}')
 
     def run(self) -> None:
         """Execute the MDDB workflow task of the block."""

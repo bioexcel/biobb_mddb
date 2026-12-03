@@ -71,13 +71,14 @@ class MddbInputProcessing(MddbAnalysis):
     cli_properties = {'filter': '-filt', 'image': '-img', 'fit': '-fit'}
 
     def __init__(self, input_topology_filepath: str, input_trajectory_filepath: str,
-            output_topology_filepath: str, output_trajectory_filepath: str,
-            output_structure_filepath: str, properties: dict | None = None, **kwargs) -> None:
+                 output_topology_filepath: str, output_trajectory_filepath: str,
+                 output_structure_filepath: str, properties: dict | None = None, **kwargs) -> None:
         super().__init__(**locals())
 
     def prepare(self) -> None:
         """Go from the 'def' filter alias to True: the workflow default filtering."""
-        if self.filter == DEFAULT_FILTERING_ALIAS: self.filter = True
+        if self.filter == DEFAULT_FILTERING_ALIAS:
+            self.filter = True
 
     def _outputs_directory(self) -> Path:
         """Go from the sandbox to the directory of the processed files: the project directory."""

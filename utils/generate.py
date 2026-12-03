@@ -50,9 +50,12 @@ def test_data_names(spec):
         'input_trajectory_filepath': f'{prefix}_trajectory.xtc',
     }
     # The membrane systems share one inputs file
-    if system in ('membrane', 'channel'): names['input_inputs_filepath'] = 'membrane_inputs.json'
-    if spec.get('test_inputs'): names['input_inputs_filepath'] = 'inputs_interactions.json'
-    if spec.get('populations'): names['input_populations_filepath'] = 'populations.json'
+    if system in ('membrane', 'channel'):
+        names['input_inputs_filepath'] = 'membrane_inputs.json'
+    if spec.get('test_inputs'):
+        names['input_inputs_filepath'] = 'inputs_interactions.json'
+    if spec.get('populations'):
+        names['input_populations_filepath'] = 'populations.json'
     return names
 
 
@@ -102,7 +105,8 @@ def build_module(spec):
     example_args = ["input_topology_filepath='/path/to/topology.prmtop'",
                     "input_structure_filepath='/path/to/structure.cif'",
                     "input_trajectory_filepath='/path/to/trajectory.xtc'"]
-    if spec.get('populations'): example_args.append("input_populations_filepath='/path/to/populations.json'")
+    if spec.get('populations'):
+        example_args.append("input_populations_filepath='/path/to/populations.json'")
     for output in outputs:
         example_args.append(f"{output[0]}='/path/to/{output_name(spec, output)}'")
     example_args.append('properties=prop')
@@ -117,7 +121,8 @@ def build_module(spec):
 
     # --- Constructor ---
     in_keys = ['input_topology_filepath', 'input_structure_filepath', 'input_trajectory_filepath']
-    if spec.get('populations'): in_keys.append('input_populations_filepath')
+    if spec.get('populations'):
+        in_keys.append('input_populations_filepath')
     in_keys.append('input_inputs_filepath')
     required_args = [k for k in in_keys if k != 'input_inputs_filepath'] + [o[0] for o in outputs if o[1] != 'glob']
     optional_args = ['input_inputs_filepath'] + [o[0] for o in outputs if o[1] == 'glob']
@@ -129,10 +134,14 @@ def build_module(spec):
     input_fields = {p: INPUT_FIELDS[p] for p in props if p in INPUT_FIELDS}
     cli_properties = {p: CLI_ARGS[p] for p in props if p in CLI_ARGS}
     class_attrs = f"    flag = '{flag}'\n    outputs = {{\n{outputs_attr},\n    }}\n"
-    if input_fields: class_attrs += f'    input_fields = {input_fields!r}\n'
-    if spec.get('input_defaults'): class_attrs += f"    input_defaults = {spec['input_defaults']!r}\n"
-    if cli_properties: class_attrs += f'    cli_properties = {cli_properties!r}\n'
-    if spec.get('populations'): class_attrs += "    cli_inputs = {'input_populations_filepath': '-pop'}\n"
+    if input_fields:
+        class_attrs += f'    input_fields = {input_fields!r}\n'
+    if spec.get('input_defaults'):
+        class_attrs += f"    input_defaults = {spec['input_defaults']!r}\n"
+    if cli_properties:
+        class_attrs += f'    cli_properties = {cli_properties!r}\n'
+    if spec.get('populations'):
+        class_attrs += "    cli_inputs = {'input_populations_filepath': '-pop'}\n"
 
     long_desc = spec['long']
     return f'''#!/usr/bin/env python3
@@ -239,7 +248,8 @@ if __name__ == '__main__':
     only = sys.argv[1:]
     for spec in SPECS:
         name = block_name(spec)
-        if only and name not in only: continue
+        if only and name not in only:
+            continue
         (PKG / 'workflow' / f'{name}.py').write_text(build_module(spec))
         (PKG / 'test' / 'unitests' / 'test_workflow' / f'test_{name}.py').write_text(build_test(spec))
         print(name)
