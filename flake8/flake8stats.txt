@@ -1,4 +1,0 @@
-4     E128 continuation line under-indented for visual indent
-1     E401 multiple imports on one line
-24    E701 multiple statements on one line (colon)
-1     W292 no newline at end of file
