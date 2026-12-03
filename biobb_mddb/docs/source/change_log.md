@@ -2,10 +2,13 @@
 
 ## [Unreleased]
 
+## What's new in version [5.4.1](https://github.com/bioexcel/biobb_mddb/releases/tag/v5.4.1)?
+
 ### Changes
 
 * [CHANGE] Every block is prefixed with `mddb_` (modules, launcher functions, commands, JSON schemas and configs, e.g. `mddb_pca`) and its class with `Mddb` (e.g. `MddbPca`), to avoid conflicts with commands of other tools.
 * [FIX] `mddb_input_processing` with an output topology named like the one written by the workflow (e.g. `topology.prmtop`) failed copying the file onto itself (`SameFileError`) and, without sandbox, lost the output topology when the workflow wrote it as a link to the removed input.
+* [DOCS] `references.jsonld` citing the MDDB workflow.
 
 ## What's new in version [5.4.0](https://github.com/bioexcel/biobb_mddb/releases/tag/v5.4.0)?
 

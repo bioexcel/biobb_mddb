@@ -5,7 +5,7 @@ with open("README.md", "r") as fh:
 
 setuptools.setup(
     name="biobb_mddb",
-    version="5.4.0",
+    version="5.4.1",
     author="Biobb developers",
     author_email="your@email.com",
     description="Biobb_mddb is a set of tools to work with MD simulations for and from MDDB sources.",
